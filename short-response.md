@@ -18,6 +18,16 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
 
 **Your Answer:**
 
+The bug that makes your code undefined is because it is not in the right **format**. because you made a second `.then()`, you never use **readingPromise** which turn your data into a **readable** text. To fix this, simply move readingPromise into your second `.then().`
+
+### Example:
+
+```js
+    const readingPromise = response.json(); // moved from first then()
+ .then((data) => {
+    console.log(data); // Showed pikachu data
+  })
+```
 
 ## Question 2: Development Servers and CORS
 
@@ -25,6 +35,7 @@ A student opens their `index.html` file directly in the browser (using the `file
 
 **Your Answer:**
 
+When using the `file://` protocol, both `script` and `fetch()` calls fail because modern web browsers block requests made via the `file:// protocol`, preventing **APIs** like `fetch()` from interacting with online or local files. Instead, you deploy your code over **https** using a **development server**.
 
 ## Question 3: The `fetch` Response Object
 
@@ -37,7 +48,7 @@ const data = await response.json();
 
 **Your Answer:**
 
-
+We use `response.ok` to check the **status** of the **URL**, which will determine what happened to the **request**. If we skipped doing this task and received an `error`, then we might start an **asynchronous** process with data we can't read.
 
 ## Question 4: Async/Await Conversion
 
@@ -61,7 +72,22 @@ const getJoke = () => {
 
 **Your Answer:**
 
+```js
+const getJoke = () => {
+  try {
+  const response = await fetch('https://v2.jokeapi.dev/joke/Programming?type=twopart')
+  
+      if (!response.ok) {
+      throw Error(`Fetch failed. ${response.status}`);
+  }
+  const data = await response.json();
 
+      return { data, error: null };
+    } catch (error) {
+      return { data: null, error };
+    };
+};
+```
 
 ## Question 5: `event.preventDefault()` and Form Handling
 
@@ -77,8 +103,7 @@ form.addEventListener('submit', (event) => {
 What is wrong? What happens when they click submit, and how do they fix it?
 
 **Your Answer:**
-
-
+The issue is that when a form is **submitted**, it **reloads** the page, which removes the updated text that was **added**. to fix this add a `event.preventDefault()` to stops the browser from refreshing.
 
 ## Question 6: Putting It All Together
 
@@ -96,4 +121,24 @@ The steps below describe how to build a form that fetches Pokemon data from `htt
 - J. Create the HTML form with a name input and output elements for displaying results
 
 **Your Answer:**
+
+1. Create the HTML form with a name input and output elements for displaying results
+
+2. Add a `'submit'` event listener to the form
+
+3. Extract the Pokemon name from the form input
+
+4. Send a GET request with `fetch()` using the Pokemon name in the URL
+
+5. Check `response.ok` and throw an error if the response failed
+
+6. Parse the response body with `await response.json()`
+
+7. Update the DOM with the Pokemon's data
+
+8. Handle errors in the `catch` block (display an error message)
+
+9. Call `event.preventDefault()` to stop the page from reloading
+
+10. Reset the form with `form.reset()`
 
