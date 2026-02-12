@@ -8,14 +8,14 @@ export const renderPokemon = (pokemonObj) => {
 
     name.textContent = pokemonObj.name;
     types.textContent = pokemonObj.types;
-    img.src = pokemonObj.img;
+    img.src = pokemonObj.sprite;
 
     const discoveredList = document.querySelector('#discovered-list');
 
-    listItem.append(name, types, img);
+    listItem.append(img, name, types);
 
 
-    discoveredList.append(listItem);
+    discoveredList.prepend(listItem); // append = after on the bottom,  or prepend = before/on top
 
     return null;
 }
