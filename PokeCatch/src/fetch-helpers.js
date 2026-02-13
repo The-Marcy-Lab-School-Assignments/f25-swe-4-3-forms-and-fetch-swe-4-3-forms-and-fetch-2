@@ -29,5 +29,26 @@ const getRandomPokemon = async () => {
         }
     }
 }
+
+const postDiscoveredPokemon = async (formData) => {
+    const pokeForm = document.querySelector('#poke-form')
+    try {
+        const response = await fetch('https://formspree.io/f/xkovjage', {
+            method: 'POST',
+            body: JSON.stringify(formData),
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            }
+        })
+        if (!response.ok) throw new Error('Failed to capture');
+
+        const data = await response.json();
+        return { data: data, error: null };
+    }
+    catch (error) {
+        return { data: null, error: error };
+    }
+}
 export { getRandomPokemon }
 // console.log(await getRandomPokemon())

@@ -9,10 +9,27 @@
 </head>
 
 <body>
+  <form id="poke-form" action="https://formspree.io/f/xkovjage" method="POST">
+    <h3>PokeCatcher!</h3>
+    <div>
+      <label for="pokemon-name">Name</label>
+      <input type="text" id="pokemon-name" name="name">
+    </div>
+    <div>
+      <label for="poke-type">Types</label>
+      <input type="text" id="poke-type" name="type">
+    </div>
+    <div>
+      <label for="poke-favorite">Favorite</label>
+      <input type="checkbox" id="poke-favorite" name="favorite">
+    </div>
+
+    <button id="catch-pokemon" type="submit">Capture!</button>
+  </form>
   <div id="app">
     <p id="error"></p>
     <p id="success"></p>
-    <button id="discover-button">Catch Pokemon</button>
+    <button id="discover-button">Discover Pokemon</button>
     <ul id="discovered-list"></ul>
   </div>
   <script type="module" src="/src/main.js"></script>
