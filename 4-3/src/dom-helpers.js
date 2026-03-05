@@ -8,7 +8,7 @@ export const renderPokemon = (pokemonObj) => {
 
   const li = document.createElement('li');
 
-  li.dataset.pokemonId = pokemon.name
+  li.dataset.pokemonId = pokemonObj.name
 
   const sprite = document.createElement('img');
   sprite.src = pokemonObj.sprite
@@ -18,7 +18,7 @@ export const renderPokemon = (pokemonObj) => {
   h3.textContent = pokemonObj.name;
 
   const types = document.createElement('p');
-  types.textContent = pokemonObj.types.join(' ')
+  types.textContent = pokemonObj.types
 
   li.append(sprite, h3, types);
   cards.append(li);

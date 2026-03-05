@@ -13,12 +13,31 @@
 
   <p id="success"></p>
   <p id="error"></p>
-  <h1>Discovered Pokemon</h1>
-  <div class="card">
-    <button id="discover-button" type="button">Find New Pokemon</button>
+  <h3>Capture Pokemon</h3>
+  <form id="contact-form" action="https://formspree.io/f/mvzwpdav" method="POST">
+    <div>
+      <label for="name">name</label>
+      <input type="text" id="name" name="name" required>
+    </div>
+    <div>
+      <label for="type">type</label>
+      <input type="text" id="type" name="type" required>
+    </div>
+    <div>
+      <label for="Favorite">Favorite</label>
+      <input type="checkbox" id="Favorite" name="Favorite">
+    </div>
+
+    <button id="capture" type="submit">Capture</button>
+  </form>
+  <h2>Discovered Pokemon</h2>
+  <button id="discover-button" type="button">Find New Pokemon</button>
+
+  <div id="card">
   </div>
+
   <ul id="discovered-list"></ul>
-  </div>
+
   <div id="app"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
