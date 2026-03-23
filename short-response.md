@@ -17,6 +17,7 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
 ```
 
 **Your Answer:**
+- The problem is that we arent returning anything in the first promise, if a handler doesnt explicitly return anything it will return undefined which gets passed to the next then in the chain.
 
 
 ## Question 2: Development Servers and CORS
@@ -24,6 +25,7 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
 A student opens their `index.html` file directly in the browser (using the `file://` protocol). Their `<script type="module">` tag and `fetch()` call both fail. Explain why, and what they should do instead.
 
 **Your Answer:**
+- Browsers treat every local file as a unique origin. When a fetch call or script tries to access another local file the browser blocks it because **file://** does not support the cors headers that prove the request is safe. To fix this you must serve your files using a local web server so that they are accessed through **http://** or **https:// protocols**
 
 
 ## Question 3: The `fetch` Response Object
@@ -36,6 +38,8 @@ const data = await response.json();
 ```
 
 **Your Answer:**
+- Fetch calls only trigger `.catch()` if there is a network failure. It doesnt reject for http error status codes like 404 (Not Found) or 500(internal server error).
+- Along with the 2 errors mentioned above, other errors  that `.catch()` would miss are, 400 which is a bad request where your request parameters werent formatted properly, and 401 / 404 which means you dont have permission to see that data.
 
 
 
@@ -60,6 +64,22 @@ const getJoke = () => {
 ```
 
 **Your Answer:**
+- 
+```js
+const getJoke = async () => {
+  try{
+
+    const response = await fetch('https://v2.jokeapi.dev/joke/Programming?type=twopart')
+      if (!response.ok){
+        throw new Error(`Fetch failed. ${response.status}`); 
+      }
+    const data = await response.json()
+    return { data, error: null };
+    } catch (error) {
+      return { data: null, error };
+  }
+};
+```
 
 
 
@@ -77,7 +97,8 @@ form.addEventListener('submit', (event) => {
 What is wrong? What happens when they click submit, and how do they fix it?
 
 **Your Answer:**
-
+- The data is never shown because a browsers default behavior is to refresh the page.
+- When they click submit the code runs for a second, the text is briefly added to #output then the browser immediately refreshes the page and finally the Js state is wiped clean and the output element is restored to its original state. To fix it you would need to call `event.preventDefault()` at the beginning of the event listener to stop the page from refreshing.
 
 
 ## Question 6: Putting It All Together
@@ -97,3 +118,13 @@ The steps below describe how to build a form that fetches Pokemon data from `htt
 
 **Your Answer:**
 
+- J. Create the HTML form with a name input and output elements for displaying results
+- E. Add a `'submit'` event listener to the form
+- B. Call `event.preventDefault()` to stop the page from reloading
+- G. Extract the Pokemon name from the form input
+- H. Send a GET request with `fetch()` using the Pokemon name in the URL
+- C. Check `response.ok` and throw an error if the response failed
+- A. Parse the response body with `await response.json()`
+- D. Update the DOM with the Pokemon's data
+- I. Reset the form with `form.reset()`
+- F. Handle errors in the `catch` block (display an error message)

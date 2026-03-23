@@ -1,5 +1,4 @@
 import './style.css'
-import { getRandomPokemon } from './fetch-helpers.js'
 import { renderPokemon, renderSuccess, renderError } from './dom-helpers.js'
 import { getRandomPokemon, postDiscoveredPokemon } from './fetch-helpers.js'
 
