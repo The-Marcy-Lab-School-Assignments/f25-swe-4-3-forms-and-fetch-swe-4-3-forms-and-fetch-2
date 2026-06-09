@@ -18,14 +18,18 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
 
 **Your Answer:**
 
-The bug that makes your code undefined is because it is not in the right **format**. because you made a second `.then()`, you never use **readingPromise** which turn your data into a **readable** text. To fix this, simply move readingPromise into your second `.then().`
+The bug that makes your code undefined is because it is not in the right **format**. because you never return the `response.json()` from the first `.then()` it made a second `.then()` unable to read the promise. To fix this, simply add a return passing the readingPromise into your second `.then().`
 
 ### Example:
 
 ```js
-    const readingPromise = response.json(); // moved from first then()
- .then((data) => {
-    console.log(data); // Showed pikachu data
+  .then((response) => {
+    if (!response.ok) throw Error(`Fetch failed.`);
+    const readingPromise = response.json();
+    return readingPromise // pass data down
+  })
+  .then((data) => {
+    console.log(data); // will log response!
   })
 ```
 
@@ -48,7 +52,7 @@ const data = await response.json();
 
 **Your Answer:**
 
-We use `response.ok` to check the **status** of the **URL**, which will determine what happened to the **request**. If we skipped doing this task and received an `error`, then we might start an **asynchronous** process with data we can't read.
+We use `response.ok` to check the **status** of the **URL** relating to **2xx HTTP error**, which will determine what happened to the **request**. If we skipped doing this task and received an `error`, then we might start an **asynchronous** process with data we can't read.
 
 ## Question 4: Async/Await Conversion
 
@@ -73,7 +77,7 @@ const getJoke = () => {
 **Your Answer:**
 
 ```js
-const getJoke = () => {
+const getJoke = async () => {
   try {
   const response = await fetch('https://v2.jokeapi.dev/joke/Programming?type=twopart')
   
@@ -122,23 +126,22 @@ The steps below describe how to build a form that fetches Pokemon data from `htt
 
 **Your Answer:**
 
-1. Create the HTML form with a name input and output elements for displaying results
+J. Create the HTML form with a name input and output elements for displaying results
 
-2. Add a `'submit'` event listener to the form
+E. Add a `'submit'` event listener to the form
 
-3. Extract the Pokemon name from the form input
+B. Call `event.preventDefault()` to stop the page from reloading
 
-4. Send a GET request with `fetch()` using the Pokemon name in the URL
+G. Extract the Pokemon name from the form input
 
-5. Check `response.ok` and throw an error if the response failed
+H. Send a GET request with `fetch()` using the Pokemon name in the URL
 
-6. Parse the response body with `await response.json()`
+C. Check `response.ok` and throw an error if the response failed
 
-7. Update the DOM with the Pokemon's data
+A. Parse the response body with `await response.json()`
 
-8. Handle errors in the `catch` block (display an error message)
+D. Update the DOM with the Pokemon's data
 
-9. Call `event.preventDefault()` to stop the page from reloading
+I. Reset the form with `form.reset()`
 
-10. Reset the form with `form.reset()`
-
+F. Handle errors in the `catch` block (display an error message) 
