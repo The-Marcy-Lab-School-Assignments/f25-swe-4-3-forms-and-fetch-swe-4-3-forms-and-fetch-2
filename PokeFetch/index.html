@@ -12,6 +12,27 @@
 
 
   <main id="app">
+    <form id="capture-form">
+      <h2>Capture a Discovered Pokémon</h2>
+
+      <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" />
+      </div>
+
+      <div>
+        <label for="types">Types</label>
+        <input type="text" id="types" name="types" />
+      </div>
+
+      <div>
+        <label for="isFavorite">Favorite?</label>
+        <input type="checkbox" id="isFavorite" name="isFavorite" />
+      </div>
+
+      <button type="submit">Capture</button>
+    </form>
+
     <p id="error"></p>
     <p id="success"></p>
     <button id="discover-button">Encounter</button>

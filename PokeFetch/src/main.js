@@ -1,6 +1,7 @@
 import { renderPokemon, renderSuccess, renderError } from './dom-helpers.js';
-import { getRandomPokemon } from './fetch-helpers.js';
+import { getRandomPokemon, postDiscoveredPokemon } from './fetch-helpers.js';
 const discover = document.querySelector('#discover-button');
+const captureForm = document.querySelector('#capture-form');
 
 
 const getAndRenderPokemon = async () => {
@@ -22,3 +23,24 @@ getAndRenderPokemon();
 discover.addEventListener(('click'), () => {
     getAndRenderPokemon();
 })
+
+captureForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const formValues = {
+        name: captureForm.elements.name.value,
+        types: captureForm.elements.types.value,
+        isFavorite: captureForm.elements.isFavorite.checked
+    };
+
+    const response = await postDiscoveredPokemon(formValues);
+
+    if (response.error) {
+        renderError('Error: unable to capture Pokémon. Please try again later');
+        renderSuccess('');
+    } else {
+        renderSuccess(`${formValues.name} has been captured!`);
+        renderError('');
+        captureForm.reset();
+    }
+});

@@ -21,11 +21,11 @@ export const renderPokemon = (pokemonObj) => {
 }
 
 export const renderError = (msg) => {
-    const error = querySelector('#error');
+    const error = document.querySelector('#error');
     error.textContent = msg;
 }
 
 export const renderSuccess = (msg) => {
-    const success = querySelector('#success');
+    const success = document.querySelector('#success');
     success.textContent = msg;
 }

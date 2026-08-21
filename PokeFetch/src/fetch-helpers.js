@@ -31,4 +31,34 @@ export const getRandomPokemon = async () => {
         }
     }
 }
-getRandomPokemon();
+
+const FORMSPREE_URL = "https://formspree.io/f/xvkplqer";
+
+export const postDiscoveredPokemon = async (formData) => {
+    try {
+        const response = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(formData)
+        });
+
+        if (!response.ok) {
+            throw new Error('Failure');
+        }
+
+        const responseData = await response.json();
+        return {
+            data: responseData,
+            error: null
+        }
+    }
+    catch (error) {
+        return {
+            data: null,
+            error: error
+        }
+    }
+}
